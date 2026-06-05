@@ -1,0 +1,143 @@
+{
+  "name": "brazilian-core",
+  "version": "0.1.0",
+  "description": "Camada de integração de utilitários brasileiros (CPF, CNPJ alfanumérico, CEP, telefone, BRL) para Zod, class-validator e NestJS. Mensagens em pt-BR. / Brazilian utilities integration layer for the modern TypeScript stack.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jackson Marcondes <jackson.adriano94@gmail.com>",
+  "homepage": "https://github.com/jacksonmarcondes/brazilian-core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jacksonmarcondes/brazilian-core.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jacksonmarcondes/brazilian-core/issues"
+  },
+  "keywords": [
+    "brazil",
+    "brasil",
+    "cpf",
+    "cnpj",
+    "cnpj-alfanumerico",
+    "cep",
+    "telefone",
+    "brl",
+    "validation",
+    "zod",
+    "class-validator",
+    "nestjs",
+    "typescript"
+  ],
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./zod": {
+      "import": {
+        "types": "./dist/zod.d.ts",
+        "default": "./dist/zod.js"
+      },
+      "require": {
+        "types": "./dist/zod.d.cts",
+        "default": "./dist/zod.cjs"
+      }
+    },
+    "./class-validator": {
+      "import": {
+        "types": "./dist/class-validator.d.ts",
+        "default": "./dist/class-validator.js"
+      },
+      "require": {
+        "types": "./dist/class-validator.d.cts",
+        "default": "./dist/class-validator.cjs"
+      }
+    },
+    "./nestjs": {
+      "import": {
+        "types": "./dist/nestjs.d.ts",
+        "default": "./dist/nestjs.js"
+      },
+      "require": {
+        "types": "./dist/nestjs.d.cts",
+        "default": "./dist/nestjs.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "changeset publish",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "validation-br": "^1.6.4"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^9.0.0 || ^10.0.0 || ^11.0.0",
+    "class-transformer": "^0.5.0",
+    "class-validator": "^0.14.0",
+    "zod": "^3.23.0 || ^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/common": {
+      "optional": true
+    },
+    "class-transformer": {
+      "optional": true
+    },
+    "class-validator": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.0",
+    "@nestjs/common": "^10.0.0",
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "reflect-metadata": "^0.2.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^2.1.0",
+    "zod": "^3.23.0"
+  }
+}
